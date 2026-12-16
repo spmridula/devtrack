@@ -111,19 +111,4 @@ The API tests mock model and GitHub-service dependencies. They are useful for te
 
 The client has a production build command. A successful build confirms that Vite can compile the client; it does not prove that the UI has been manually exercised in a browser.
 
-## 6. Interview practice questions
 
-1. Trace a repository from the Add Repository form through the API to MongoDB.
-2. Why are the Express app and server startup separated?
-3. How does the application avoid saving the same repository twice?
-4. How does the application determine whether a closed pull request was merged?
-5. Why can the merged/closed PR filter return a short page?
-6. What happens when GitHub returns 404, a rate-limit response or a network error?
-7. What is the purpose of request validation if Mongoose schemas also validate data?
-8. What does the compound unique index on bookmarks protect against?
-9. Why does the frontend call the backend instead of GitHub directly?
-10. What does `populate()` do for bookmark repository references?
-11. What is the difference between unit/API tests with mocks and a live database integration test?
-12. What would need to change to support multiple users securely?
-
-For each answer, point to the relevant implementation and test. Do not describe planned improvements as existing features.
