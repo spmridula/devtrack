@@ -4,6 +4,20 @@ The assessment requires you to **actually use** the Code0 VS Code extension and 
 
 ## Ground rules
 
+## Activity status (based on the recorded Code0 work)
+
+The five activities recorded in `../code0-log.md` are **not the same thing as completing official Checkpoints 1–4**. The activities include root-route investigation/implementation, Atlas startup debugging, a client build workaround and README documentation.
+
+- Official Checkpoint 1 (GitHub service explanation): **not recorded as completed**.
+- Official Checkpoint 2 (bookmark data-layer review): **not recorded as completed**.
+- Official Checkpoint 3 (additional test generation and mutation check): **not recorded as completed**.
+- Official Checkpoint 4 (frontend custom-hook refactor): **not recorded as completed**.
+- Official Checkpoint 5 (debug a real startup error): **attempted** using the MongoDB Atlas connection failure. The likely causes were discussed, but the exact network/configuration cause was not conclusively identified and a successful Atlas connection was not recorded.
+
+The additional Code0 activities are still valid tool-use evidence if the assessment asks for 3–5 activities; describe them as activities, not as official checkpoint numbers. Only change the status above if you later complete and verify a checkpoint.
+
+---
+
 1. **Do the work, then log it.** After each checkpoint, add an entry to [`code0-log.md`](../code0-log.md) *immediately*, using Code0's real output (copy or screenshot it). Do not write entries in advance or from memory.
 2. **Be honest about what you see.** The "what to expect" notes below describe what AI code tools *typically* produce. Neither this document nor I can see Code0's actual output, so what you record must be what Code0 *really* said, even if it is wrong, vague or different from the notes.
 3. **Verify before accepting.** Never paste a suggestion you can't explain. If Code0 is wrong, that is a valuable thing to log ("rejected, because…"): it shows independent understanding.

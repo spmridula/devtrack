@@ -185,13 +185,54 @@ All backend endpoints below are under `/api`, except the root metadata route `GE
 
 Request validation and error responses are handled by the backend. There is no authentication or user scoping, so records are shared by anyone using the same database.
 
+
+## AI Development Tool Usage: Code0
+
+Code0 was used as a development assistant for five documented activities. Each suggestion was reviewed against the repository and/or command output before being accepted.
+
+| Activity | Purpose | Files / outcome | Verification |
+|---|---|---|---|
+| Root-route investigation | Diagnose why `GET /` returned a route-not-found response. | Identified that the API router was mounted at `/api` and only `/api/health` existed. | Reviewed route registration and middleware order. |
+| Root endpoint implementation | Add a small root metadata route and a Supertest test. | Updated `server/app.js` and `server/tests/repositories.api.test.js`. | `npm test`: 5 suites and 82 tests passed. |
+| MongoDB Atlas startup debugging | Investigate a real server startup failure. | Reviewed database configuration and startup sequence; no code change was made. | Reproduced the Atlas server-selection/connection error. The exact cause and a successful Atlas connection remain unverified. |
+| Windows build troubleshooting | Address a Windows Application Control block on Rollup's native module. | Added the `rollup` override for `npm:@rollup/wasm-node` and regenerated the client lockfile. | `npm run build` succeeded (55 modules transformed). Dependency installation reported 4 audit vulnerabilities (2 moderate, 2 high). |
+| Root README documentation | Document the actual implementation and setup. | Created this repository's root `README.md`; no application code or dependencies changed. | Manually compared documentation with source, manifests, environment examples and folder structure. |
+
+The full prompts, decisions and outcomes are recorded in [`devtrack/code0-log.md`](devtrack/code0-log.md). These activity numbers are log entries, not official Code0 checkpoint numbers. The Atlas debugging activity was an attempt at official Checkpoint 5; official Checkpoints 1–4 are not claimed as completed.
+
 ## Screenshots
 
-Add screenshots to `devtrack/docs/screenshots/`, then replace or supplement these placeholders:
+Add genuine screenshots from your local run to `devtrack/docs/screenshots/`. See [`devtrack/docs/SCREENSHOT_GUIDE.md`](devtrack/docs/SCREENSHOT_GUIDE.md) for suggested filenames and what each image should demonstrate. Replace or supplement these placeholders:
 
-<!-- Add screenshot files to devtrack/docs/screenshots/ and uncomment links as you add them. -->
 
-<!-- ![Dashboard](devtrack/docs/screenshots/dashboard.png) -->
-<!-- ![Repositories](devtrack/docs/screenshots/repositories.png) -->
-<!-- ![Pull requests](devtrack/docs/screenshots/pull-requests.png) -->
-<!-- ![Bookmarks](devtrack/docs/screenshots/bookmarks.png) -->
+## Screenshots
+
+### Dashboard
+Displays repository statistics, bookmarked pull requests, and recent activity.
+
+![DevTrack Dashboard](devtrack/docs/screenshots/01-dashboard.png)
+
+### Repository Management
+Displays saved public GitHub repositories and repository management actions.
+
+![Repository Management](devtrack/docs/screenshots/02-repositories.png)
+
+### Pull Request Tracking
+Displays pull requests fetched for a selected GitHub repository, including their statuses.
+
+![Pull Request Tracking](devtrack/docs/screenshots/03-pull-requests.png)
+
+### Bookmark Management
+Displays bookmarked pull requests and the removal confirmation interface.
+
+![Bookmark Management](devtrack/docs/screenshots/04-bookmarks.png)
+
+### Input Validation
+Demonstrates the application's response to an invalid or unavailable GitHub repository.
+
+![Repository Validation](devtrack/docs/screenshots/05-repository-validation.png)
+
+### API Response
+Demonstrates the successful response from the root API endpoint.
+
+![Root API Response](devtrack/docs/screenshots/06-root-api-response.png)

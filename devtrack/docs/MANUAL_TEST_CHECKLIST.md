@@ -1,58 +1,106 @@
 # Manual test checklist
 
-Run both servers first (see README). Tick each item as you verify it. If something fails, note what you saw.
+Use this checklist when testing the application in a browser with a working MongoDB connection. Tick an item only after you personally complete it. Add a short note or screenshot filename for failures or important evidence. The checked-in archive did not contain any screenshots, so add your own captured images under `docs/screenshots/`.
 
-## 0. Setup
-- [ ] `npm run dev` in `server` prints `MongoDB connected` and `DevTrack API running`
-- [ ] <http://localhost:5000/api/health> shows `{"success":true,"data":{"status":"ok"}}`
-- [ ] `npm run smoke:github` in `server` prints a repository and PR counts (no `FAILED`)
-- [ ] <http://localhost:5173> loads the Dashboard with zeros and an empty state
+## Test setup
 
-## 1. Repositories
-- [ ] Add `facebook/react`: card appears with name, description, language, GitHub link
-- [ ] Add `https://github.com/vercel/next.js` (URL form): card appears
-- [ ] Add `facebook/react` again: error says it is already in your repositories (no second card)
-- [ ] Add `this-does-not-exist-xyz/nothing`: error says repository not found
-- [ ] Add `not a repo`: error explains the accepted format
-- [ ] Submit an empty form: validation message, no request error
-- [ ] Search by part of a name: list filters; search for nonsense: "No matches" empty state
-- [ ] In MongoDB (Atlas Data Explorer or Compass) the `repositories` collection has one document per repo
-- [ ] Remove a repo: confirmation dialog appears; Cancel keeps it; Remove deletes it
+- [ ] Backend dependencies are installed in `server/`.
+- [ ] `server/.env` exists locally and contains a valid `MONGODB_URI`. Do not commit this file.
+- [ ] MongoDB is reachable and the backend starts with `MongoDB connected` followed by `DevTrack API running`.
+- [ ] `GET http://localhost:5000/` returns the root metadata JSON.
+- [ ] `GET http://localhost:5000/api/health` returns `{"success":true,"data":{"status":"ok"}}`.
+- [ ] Frontend dependencies are installed in `client/`.
+- [ ] `npm run dev` in `client/` starts Vite and the app loads in the browser.
 
-## 2. Pull requests
-- [ ] "View pull requests" shows a list with title, number, author, date, status badge and working GitHub link
-- [ ] Filters: Open, Merged, Closed, All each change the list; Merged items show purple badges
-- [ ] Next/Previous page buttons work; a Merged/Closed page can be short or empty with an explanatory message
-- [ ] Add a small repo with no PRs: "No pull requests found" empty state
-- [ ] Bookmark a PR: button changes to "Remove bookmark"
-- [ ] Refresh the page: the PR is still shown as bookmarked
-- [ ] Click "Remove bookmark": it reverts to "Bookmark"
+## Repositories
 
-## 3. Bookmarks
-- [ ] Bookmarks page lists them grouped by status with counts on the tabs
-- [ ] Add a note, save: note appears; refresh: note persists
-- [ ] Edit the note; save; character counter works
-- [ ] Delete the note: confirmation appears; afterwards "No note yet."
-- [ ] Search by words in a note, title and author
-- [ ] Status tabs filter correctly
-- [ ] Remove a bookmark: confirmation appears; it disappears
-- [ ] Removing a repository also removes its bookmarks (check the Bookmarks page and the `bookmarks` collection)
-- [ ] In MongoDB, attempt to see the unique compound index on `bookmarks` (`repository_1_prNumber_1`)
+- [ ] Add a repository using `owner/name` format; confirm its card appears.
+- [ ] Add a repository using a GitHub URL; confirm its card appears.
+- [ ] Try adding the same repository again; confirm a duplicate message appears and no duplicate card is created.
+- [ ] Try a repository that does not exist or is private; confirm a useful error is shown.
+- [ ] Submit malformed and empty input; confirm validation feedback appears.
+- [ ] Search for part of a repository name/owner/description; confirm the list filters.
+- [ ] Search for text with regex-special characters; confirm it is treated as literal search text.
+- [ ] Open the repository's GitHub link and confirm it points to the expected repository.
+- [ ] Select Remove and cancel; confirm the repository remains.
+- [ ] Select Remove and confirm; confirm the repository disappears.
+- [ ] Confirm the deleted repository's bookmarks are also removed.
 
-## 4. Dashboard
-- [ ] Repository and bookmark totals match what you created
-- [ ] Open/Merged/Closed counts match your bookmarks
-- [ ] "Recent bookmarks" lists the latest five
+## Pull requests
 
-## 5. Failure handling
-- [ ] Stop the backend: pages show "Cannot reach the DevTrack server…" with a "Try again" button; restart and click it
-- [ ] Temporarily set a wrong `MONGODB_URI`: the server refuses to start with a clear message (good Code0 debugging material)
-- [ ] Rapidly add repos until GitHub rate-limits you (or temporarily disconnect the internet): friendly error, app keeps working
+- [ ] Open the pull-request page for a saved repository.
+- [ ] Confirm PR cards show the title, number, author, date/status and GitHub link when those fields are available.
+- [ ] Test Open, Merged, Closed and All filters.
+- [ ] Confirm merged PRs are distinguished from closed-but-not-merged PRs.
+- [ ] Test Next and Previous pagination controls.
+- [ ] Confirm a filtered page may be shorter than the unfiltered GitHub page.
+- [ ] Bookmark a PR; confirm its action changes to the bookmarked state.
+- [ ] Refresh the page; confirm the bookmark state remains.
+- [ ] Remove the bookmark; confirm the action returns to its unbookmarked state.
+- [ ] Open a repository with no pull requests, if available; confirm the empty state is understandable.
 
-## 6. Responsive
-- [ ] Narrow the browser to phone width (DevTools device mode): nothing overflows, buttons stack, dialogs fit
+## Bookmarks
 
-## API checks with Thunder Client / Postman (optional)
-- [ ] `POST /api/bookmarks` with a bad status returns 400
-- [ ] `PATCH /api/bookmarks/not-an-id` returns 400
-- [ ] `GET /api/unknown` returns a JSON 404
+- [ ] Open Bookmarks and confirm saved PRs are displayed.
+- [ ] Test status filters and search across the fields supported by the UI.
+- [ ] Add a personal note and save it.
+- [ ] Refresh the page and confirm the note persists.
+- [ ] Edit an existing note and save the change.
+- [ ] Clear a note and confirm the empty-note state appears.
+- [ ] Remove a bookmark and confirm it disappears.
+- [ ] Confirm the confirmation dialog's Cancel action does not delete the bookmark.
+
+## Dashboard
+
+- [ ] Confirm repository and bookmark totals reflect the records created during testing.
+- [ ] Confirm bookmark status counts match the saved bookmarks.
+- [ ] Confirm recent bookmarks are displayed when bookmarks exist.
+- [ ] Confirm the empty state is understandable when there are no records.
+
+## Error handling and responsive layout
+
+- [ ] Stop the backend while the frontend is open; confirm the UI displays a useful connection error.
+- [ ] Restart the backend and use the retry/reload action if displayed.
+- [ ] Test a malformed API request using an API client; confirm a JSON validation error is returned.
+- [ ] Test an unknown API path; confirm a JSON 404 response is returned.
+- [ ] Resize the browser to a narrow/mobile viewport; check for horizontal overflow, clipped dialogs and inaccessible controls.
+- [ ] If testing GitHub rate-limit handling, record the exact response and do not deliberately generate excessive requests.
+
+## API checks (optional)
+
+Use Thunder Client, Postman or another HTTP client. Use valid IDs from your own test database.
+
+- [ ] `POST /api/repositories` with invalid input returns a validation error.
+- [ ] `POST /api/bookmarks` with an invalid status or missing required field returns a validation error.
+- [ ] `PATCH /api/bookmarks/not-an-id` returns a validation error.
+- [ ] `GET /api/unknown` returns a JSON 404.
+- [ ] Confirm the API response envelope is consistent for success and error responses.
+
+## Record your results
+
+For each failed or partially completed item, record:
+
+- Date/time:
+- Test item:
+- Expected result:
+- Actual result:
+- Screenshot filename (if captured):
+- Follow-up required:
+
+Do not mark items complete based only on source-code inspection. A route existing in the code is not evidence that its live integration works.
+
+## Screenshot Evidence
+
+The following screenshots provide visual evidence of selected application scenarios.
+
+| Screenshot | Scenario |
+|---|---|
+| `01-dashboard.png` | Dashboard statistics and recent bookmarks |
+| `02-repositories.png` | Repository listing |
+| `03-pull-requests.png` | Pull request listing |
+| `04-bookmarks.png` | Bookmark listing and removal confirmation |
+| `05-repository-validation.png` | Invalid repository input handling |
+
+Screenshots are stored in `docs/screenshots/`.
+
+These images supplement the manual test checklist. They do not imply that every test case in this checklist has been completed.
