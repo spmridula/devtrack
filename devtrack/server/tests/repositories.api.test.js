@@ -31,6 +31,14 @@ describe('GET /api/health', () => {
   });
 });
 
+describe('GET /', () => {
+  test('returns API metadata', async () => {
+    const res = await request(app).get('/');
+    expect(res.status).toBe(200);
+    expect(res.body.data.health).toBe('/api/health');
+  });
+});
+
 describe('unknown routes and bad JSON', () => {
   test('unknown route returns JSON 404', async () => {
     const res = await request(app).get('/api/nope');
