@@ -88,7 +88,7 @@ These are five recorded Code0 activities. Only Activity 3 was an attempt at an o
 
 The following screenshot provides additional visual context for CodeZero-assisted codebase exploration.
 
-![CodeZero Function Map](devtrack/docs/screenshots/09-codezero-function-map.png)
+![CodeZero Function Map](docs/screenshots/09-codezero-function-map.png)
 
 The visualization shows relationships between selected frontend components and illustrates how the codebase exploration interface represents component connections.
 
