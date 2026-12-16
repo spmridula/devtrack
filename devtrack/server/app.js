@@ -13,6 +13,7 @@ app.use(cors({ origin: config.clientOrigin }));
 app.use(express.json({ limit: '100kb' }));
 if (config.nodeEnv !== 'test') app.use(morgan('dev'));
 
+app.get('/', (req, res) => res.json({ success: true, data: { name: 'DevTrack API', health: '/api/health' } }));
 app.use('/api', routes);
 app.use(notFound);
 app.use(errorHandler);
